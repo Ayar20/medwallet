@@ -1,0 +1,46 @@
+{
+  "name": "medwallet",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "db:generate": "drizzle-kit generate",
+    "db:push": "drizzle-kit push",
+    "db:seed": "tsx src/lib/db/seed.ts",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "drizzle-orm": "^0.36.4",
+    "@neondatabase/serverless": "^0.10.4",
+    "dexie": "^4.0.9",
+    "otpauth": "^9.3.6",
+    "@serwist/next": "^9.0.9",
+    "serwist": "^9.0.9",
+    "lucide-react": "^0.468.0",
+    "qrcode.react": "^4.2.0",
+    "zod": "^3.23.8",
+    "@hookform/resolvers": "^3.9.1",
+    "react-hook-form": "^7.54.0",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "drizzle-kit": "^0.28.1",
+    "tsx": "^4.19.2",
+    "eslint": "^9",
+    "eslint-config-next": "^15.0.0",
+    "tailwindcss": "^3.4.1",
+    "postcss": "^8",
+    "autoprefixer": "^10.0.1"
+  }
+}
