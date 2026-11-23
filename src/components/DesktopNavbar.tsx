@@ -10,6 +10,7 @@ import {
   Wallet,
   LogOut,
 } from "lucide-react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export function DesktopNavbar() {
   const pathname = usePathname();
@@ -74,6 +75,7 @@ export function DesktopNavbar() {
 
         {/* Authenticated Enrollee User Profile & Sign Out */}
         <div className="flex items-center gap-3">
+          <ThemeToggle compact />
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black-card border border-white/10">
             <div className="w-6 h-6 rounded-full bg-green/20 border border-green/40 text-green-light flex items-center justify-center text-[10px] font-black">
               AO

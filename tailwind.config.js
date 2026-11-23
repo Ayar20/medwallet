@@ -10,34 +10,34 @@ module.exports = {
       colors: {
         // Brand greens
         green: {
-          DEFAULT: "#059669",
-          dark:    "#047857",
-          light:   "#10B981",
-          subtle:  "#064E3B",
-          muted:   "#065F46",
+          DEFAULT: "rgb(var(--color-green) / <alpha-value>)",
+          dark:    "rgb(var(--color-green-dark) / <alpha-value>)",
+          light:   "rgb(var(--color-green-light) / <alpha-value>)",
+          subtle:  "rgb(var(--color-green-subtle) / <alpha-value>)",
+          muted:   "rgb(var(--color-green-muted) / <alpha-value>)",
         },
         // Bronze accents
         bronze: {
-          DEFAULT: "#B87333",
-          light:   "#D4956A",
-          dark:    "#8B5E1A",
-          subtle:  "#2C1A09",
-          muted:   "#7C4F22",
+          DEFAULT: "rgb(var(--color-bronze) / <alpha-value>)",
+          light:   "rgb(var(--color-bronze-light) / <alpha-value>)",
+          dark:    "rgb(var(--color-bronze-dark) / <alpha-value>)",
+          subtle:  "rgb(var(--color-bronze-subtle) / <alpha-value>)",
+          muted:   "rgb(var(--color-bronze-muted) / <alpha-value>)",
         },
         // Black surfaces
         black: {
-          DEFAULT: "#000000",
-          rich:    "#0A0A0A",
-          card:    "#111111",
-          elevated:"#1C1C1C",
-          border:  "#262626",
+          DEFAULT: "rgb(var(--color-black) / <alpha-value>)",
+          rich:    "rgb(var(--color-black-rich) / <alpha-value>)",
+          card:    "rgb(var(--color-black-card) / <alpha-value>)",
+          elevated:"rgb(var(--color-black-elevated) / <alpha-value>)",
+          border:  "rgb(var(--color-black-border) / <alpha-value>)",
         },
         // White text
         white: {
-          DEFAULT: "#FFFFFF",
-          off:     "#E5E5E5",
-          muted:   "#A3A3A3",
-          subtle:  "#737373",
+          DEFAULT: "rgb(var(--color-white) / <alpha-value>)",
+          off:     "rgb(var(--color-white-off) / <alpha-value>)",
+          muted:   "rgb(var(--color-white-muted) / <alpha-value>)",
+          subtle:  "rgb(var(--color-white-subtle) / <alpha-value>)",
         },
       },
       minHeight: { tap: "48px" },

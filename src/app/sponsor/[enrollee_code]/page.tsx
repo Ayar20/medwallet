@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
 import { koboToNaira } from "@/lib/utils/money";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import {
   ShieldCheck,
   CreditCard,
@@ -38,6 +39,9 @@ export default function SponsorPage() {
 
   return (
     <div className="min-h-screen bg-[#070709] text-white flex flex-col justify-center py-12 px-4 relative overflow-hidden">
+      <div className="absolute right-4 top-4 z-20">
+        <ThemeToggle compact />
+      </div>
       {/* Ambient background glows */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-emerald-500/10 blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute top-1/3 left-1/3 w-[350px] h-[250px] bg-amber-500/10 blur-[100px] rounded-full pointer-events-none" />

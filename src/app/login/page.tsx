@@ -19,6 +19,7 @@ import {
   ShieldCheck,
   Zap,
 } from "lucide-react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 type RoleType = "enrollee" | "care_giver" | "admin";
 
@@ -134,6 +135,9 @@ function LoginForm() {
 
   return (
     <div className="relative min-h-screen bg-black-rich text-white flex flex-col justify-center items-center px-4 py-12 overflow-hidden selection:bg-green-500/30 selection:text-white">
+      <div className="absolute right-4 top-4 z-20">
+        <ThemeToggle compact />
+      </div>
       {/* Ambient Lighting & Mesh Orbs */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-gradient-to-b from-green/20 via-emerald-600/10 to-transparent blur-[120px] pointer-events-none -z-10" />
       <div className="absolute bottom-0 right-1/4 w-[400px] h-[350px] bg-bronze/10 blur-[130px] pointer-events-none -z-10" />

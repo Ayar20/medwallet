@@ -3,16 +3,150 @@
 @tailwind utilities;
 
 :root {
-  --background: #0A0A0A;
-  --foreground: #FFFFFF;
+  color-scheme: dark;
+  --color-green: 5 150 105;
+  --color-green-dark: 4 120 87;
+  --color-green-light: 16 185 129;
+  --color-green-subtle: 6 78 59;
+  --color-green-muted: 6 95 70;
+  --color-bronze: 184 115 51;
+  --color-bronze-light: 212 149 106;
+  --color-bronze-dark: 139 94 26;
+  --color-bronze-subtle: 44 26 9;
+  --color-bronze-muted: 124 79 34;
+  --color-black: 0 0 0;
+  --color-black-rich: 10 10 10;
+  --color-black-card: 17 17 17;
+  --color-black-elevated: 28 28 28;
+  --color-black-border: 38 38 38;
+  --color-white: 255 255 255;
+  --color-white-off: 229 229 229;
+  --color-white-muted: 163 163 163;
+  --color-white-subtle: 115 115 115;
+  background: rgb(var(--color-black-rich));
+  color: rgb(var(--color-white));
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-green: 4 120 87;
+  --color-green-dark: 6 95 70;
+  --color-green-light: 4 120 87;
+  --color-green-subtle: 209 250 229;
+  --color-green-muted: 6 95 70;
+  --color-bronze: 139 94 26;
+  --color-bronze-light: 139 94 26;
+  --color-bronze-dark: 120 53 15;
+  --color-bronze-subtle: 255 247 237;
+  --color-bronze-muted: 124 79 34;
+  --color-black-rich: 247 249 247;
+  --color-black-card: 255 255 255;
+  --color-black-elevated: 241 245 242;
+  --color-black-border: 223 231 226;
+  --color-white: 23 35 29;
+  --color-white-off: 51 68 58;
+  --color-white-muted: 83 98 88;
+  --color-white-subtle: 104 118 109;
+  background: rgb(var(--color-black-rich));
+  color: rgb(var(--color-white));
 }
 
 body {
-  background-color: #0A0A0A;
-  color: #FFFFFF;
+  background-color: rgb(var(--color-black-rich));
+  color: rgb(var(--color-white));
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
+}
+
+/* Preserve readable secondary text where dark-theme opacity utilities are used. */
+html[data-theme="light"] [class~="text-white/80"],
+html[data-theme="light"] [class~="text-white/90"] {
+  color: rgb(var(--color-white)) !important;
+}
+
+html[data-theme="light"] [class~="text-white/60"],
+html[data-theme="light"] [class~="text-white/70"] {
+  color: rgb(var(--color-white-muted)) !important;
+}
+
+html[data-theme="light"] [class~="text-white/20"],
+html[data-theme="light"] [class~="text-white/30"],
+html[data-theme="light"] [class~="text-white/40"],
+html[data-theme="light"] [class~="text-white/50"] {
+  color: rgb(var(--color-white-subtle)) !important;
+}
+
+html[data-theme="light"] [class~="bg-green"][class~="text-white"],
+html[data-theme="light"] [class~="bg-green-dark"][class~="text-white"] {
+  color: #ffffff !important;
+}
+
+html[data-theme="light"] [class~="bg-gradient-to-r"][class~="text-white"] {
+  color: #ffffff !important;
+}
+
+html[data-theme="light"] [class~="from-emerald-500"] {
+  --tw-gradient-from: rgb(var(--color-green)) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(var(--color-green) / 0) var(--tw-gradient-to-position) !important;
+}
+
+html[data-theme="light"] [class~="to-emerald-600"] {
+  --tw-gradient-to: rgb(var(--color-green-dark)) var(--tw-gradient-to-position) !important;
+}
+
+html[data-theme="light"] [class~="text-emerald-300"],
+html[data-theme="light"] [class~="text-emerald-400"],
+html[data-theme="light"] [class~="text-emerald-500"],
+html[data-theme="light"] [class~="group-hover:text-emerald-300"] {
+  color: rgb(var(--color-green)) !important;
+}
+
+html[data-theme="light"] [class~="text-amber-300"],
+html[data-theme="light"] [class~="text-amber-400"],
+html[data-theme="light"] [class~="text-amber-500"],
+html[data-theme="light"] [class~="text-amber-300/90"] {
+  color: rgb(var(--color-bronze)) !important;
+}
+
+html[data-theme="light"] [class~="text-red-200"],
+html[data-theme="light"] [class~="text-red-300"],
+html[data-theme="light"] [class~="text-red-400"] {
+  color: #b91c1c !important;
+}
+
+html[data-theme="light"] [class~="text-[#25D366]"] {
+  color: #128c7e !important;
+}
+
+html[data-theme="light"] [class*="placeholder:text-white/"]::placeholder {
+  color: rgb(var(--color-white-subtle)) !important;
+  opacity: 1;
+}
+
+html[data-theme="light"] [class~="bg-[#111114]"],
+html[data-theme="light"] [class~="bg-[#111113]/90"],
+html[data-theme="light"] [class~="bg-[#111113]/70"],
+html[data-theme="light"] [class~="bg-[#121216]"] {
+  background-color: rgb(var(--color-black-card)) !important;
+}
+
+html[data-theme="light"] [class~="bg-[#1c1c22]"] {
+  background-color: rgb(var(--color-black-elevated)) !important;
+}
+
+html[data-theme="light"] [class~="bg-[#070709]"] {
+  background-color: rgb(var(--color-black-rich)) !important;
+}
+
+html[data-theme="light"] [class~="bg-[#0c0c0e]/90"],
+html[data-theme="light"] [class~="bg-[#0c0c0e]/95"],
+html[data-theme="light"] [class~="bg-[#0d0d10]/95"] {
+  background-color: rgb(var(--color-black-card) / 0.96) !important;
+}
+
+html[data-theme="light"] [class~="hover:bg-[#16161b]"]:hover {
+  background-color: rgb(var(--color-black-elevated)) !important;
 }
 
 /* Ensure minimum touch targets */
@@ -20,18 +154,28 @@ button, a, input, select {
   touch-action: manipulation;
 }
 
-/* Custom scrollbar for dark surfaces */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid rgb(var(--color-green-light));
+  outline-offset: 2px;
+}
+
 ::-webkit-scrollbar {
   width: 4px;
   height: 4px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #111111;
+  background: rgb(var(--color-black-rich));
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #262626;
+  background: rgb(var(--color-black-border));
   border-radius: 2px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #059669;
+  background: rgb(var(--color-green));
 }

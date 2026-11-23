@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ShieldAlert, LogOut, ShieldCheck, Building2, Banknote } from "lucide-react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export default function AdminLayout({
   children,
@@ -57,6 +58,7 @@ export default function AdminLayout({
           </div>
 
           <div className="flex items-center gap-3">
+            <ThemeToggle compact />
             <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-black-elevated border border-black-border">
               <ShieldCheck className="w-4 h-4 text-green-light" />
               <div className="text-left">

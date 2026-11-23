@@ -1,6 +1,7 @@
 "use client";
 
 import { Stethoscope, LogOut, Building } from "lucide-react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export default function ProviderLayout({
   children,
@@ -38,6 +39,7 @@ export default function ProviderLayout({
           </div>
 
           <div className="flex items-center gap-3">
+            <ThemeToggle compact />
             <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black-card border border-white/10">
               <Building className="w-3.5 h-3.5 text-bronze-light" />
               <div className="text-left">

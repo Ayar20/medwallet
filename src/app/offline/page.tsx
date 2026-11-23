@@ -1,9 +1,13 @@
 import Link from "next/link";
 import { WifiOff, ShieldCheck, ArrowRight } from "lucide-react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export default function OfflinePage() {
   return (
-    <div className="min-h-screen bg-black-rich text-white flex flex-col items-center justify-center p-6 text-center">
+    <div className="relative min-h-screen bg-black-rich text-white flex flex-col items-center justify-center p-6 text-center">
+      <div className="absolute right-4 top-4">
+        <ThemeToggle compact />
+      </div>
       <div className="w-16 h-16 rounded-full bg-black-card border border-bronze/40 flex items-center justify-center text-bronze-light mb-6 shadow-lg shadow-black">
         <WifiOff className="w-8 h-8" />
       </div>
