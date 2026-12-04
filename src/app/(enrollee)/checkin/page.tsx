@@ -145,18 +145,14 @@ export default function CheckinPage() {
     <div className="space-y-6 pb-8 max-w-2xl mx-auto">
       {/* Header */}
       <div>
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] font-semibold mb-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          Point-of-Care Terminal Check-In
-        </div>
         <h1 className="text-2xl font-black text-white tracking-tight">Instant Care Claim & Check-In</h1>
-        <p className="text-xs text-white/60 mt-0.5">
-          Authenticate at accredited clinics & pharmacies for sub-3-second cashless healthcare.
+        <p className="text-sm text-white-muted mt-1">
+          Point-of-Care Terminal Check-In · Authenticate at accredited clinics & pharmacies for sub-3-second cashless healthcare.
         </p>
       </div>
 
       {/* Step Indicator Progress Bar */}
-      <div className="grid grid-cols-4 gap-2">
+      <ol aria-label="Claim steps" className="grid grid-cols-4 border-y border-black-border py-3">
         {[
           { key: "enter_code", num: "1", label: "Facility Code" },
           { key: "review_bundle", num: "2", label: "Tariff Bundle" },
@@ -169,32 +165,29 @@ export default function CheckinPage() {
           const isCurrent = step === item.key;
 
           return (
-            <div
+            <li
               key={item.key}
-              className={`p-2.5 rounded-2xl border text-center transition-all ${
-                isCurrent
-                  ? "bg-emerald-500/15 border-emerald-500/50 text-white shadow-lg shadow-emerald-500/10 ring-1 ring-emerald-500/30"
-                  : isCompleted
-                  ? "bg-white/[0.04] border-emerald-500/30 text-emerald-400"
-                  : "bg-white/[0.02] border-white/5 text-white/40"
+              aria-current={isCurrent ? "step" : undefined}
+              className={`relative px-1.5 text-center transition-colors sm:px-3 ${
+                isCurrent ? "text-green" : isCompleted ? "text-green" : "text-white-subtle"
               }`}
             >
               <div className="flex items-center justify-center gap-1.5">
                 {isCompleted ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400 stroke-[3]" />
+                  <Check className="w-4 h-4 text-green stroke-[3]" />
                 ) : (
-                  <span className={`text-[11px] font-mono font-bold ${isCurrent ? "text-emerald-400" : "text-white/40"}`}>
+                  <span className="text-xs font-mono font-bold tabular-nums">
                     0{item.num}
                   </span>
                 )}
               </div>
-              <p className={`text-[10px] font-medium truncate mt-0.5 ${isCurrent ? "text-white font-bold" : ""}`}>
+              <p className={`text-[10px] sm:text-xs truncate mt-1 ${isCurrent ? "font-bold text-white" : "text-white-muted"}`}>
                 {item.label}
               </p>
-            </div>
+            </li>
           );
         })}
-      </div>
+      </ol>
 
       {error && (
         <div className="flex items-start gap-3 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-white text-xs">

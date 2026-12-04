@@ -10,14 +10,9 @@ import {
   Search,
   PhoneCall,
   Users,
-  CheckCircle2,
   Calendar,
   ArrowUpRight,
   MessageCircle,
-  Shield,
-  Sparkles,
-  Zap,
-  TrendingUp,
 } from "lucide-react";
 
 export default function DashboardPage() {
@@ -116,11 +111,16 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6 pb-8">
-      {/* Desktop & Mobile Responsive Grid Layout */}
-      <div className="md:grid md:grid-cols-12 md:gap-6 space-y-6 md:space-y-0 items-start">
-        {/* Left column: SmartCard + Coverage */}
-        <div className="md:col-span-5 lg:col-span-5 space-y-6">
-          {/* 1. HMO SmartCard (Centerpiece) */}
+      <header className="flex flex-col gap-1 border-b border-black-border pb-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-white">My health record</h1>
+          <p className="mt-1 text-sm text-white-muted">Coverage, wallet activity, and care access</p>
+        </div>
+        <p className="font-mono text-xs font-semibold tabular-nums text-green">{policy.enrolleeCode}</p>
+      </header>
+
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(19rem,0.82fr)_minmax(0,1.18fr)]">
+        <div className="space-y-5">
           <SmartCard
             fullName={user.fullName}
             enrolleeCode={policy.enrolleeCode}
@@ -129,153 +129,101 @@ export default function DashboardPage() {
             totpSecret={user.totpSecret}
           />
 
-          {/* 2. Available Coverage & Auto-Debit Status */}
-          <div className="relative overflow-hidden rounded-3xl bg-black-card/90 backdrop-blur-xl border border-white/10 p-6 shadow-[0_20px_40px_rgba(0,0,0,0.6)] space-y-4">
-            {/* Header */}
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-white-muted uppercase tracking-wider">
-                Available Annual Coverage
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green/15 border border-green/40 text-[11px] font-bold text-green-light">
-                <span className="w-1.5 h-1.5 rounded-full bg-green animate-ping" />
-                100% Active Coverage
+          <section aria-labelledby="coverage-heading" className="overflow-hidden rounded-xl border border-black-border bg-black-card">
+            <div className="flex items-center justify-between gap-3 border-b border-black-border px-5 py-3">
+              <h2 id="coverage-heading" className="text-sm font-bold text-white">Available annual coverage</h2>
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-green/10 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-green">
+                <span className="h-1.5 w-1.5 rounded-full bg-green" />
+                Active
               </span>
             </div>
-
-            {/* Coverage Figures */}
-            <div>
-              <div className="flex items-baseline gap-2">
-                <span className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-                  {koboToNaira(remainingLimitKobo)}
-                </span>
+            <div className="space-y-4 p-5">
+              <div>
+                <p className="text-3xl font-bold tracking-tight tabular-nums text-white">{koboToNaira(remainingLimitKobo)}</p>
+                <p className="mt-1 text-xs text-white-muted">
+                  Allocated from <span className="font-semibold text-white">{koboToNaira(policy.annualCoverageLimitKobo)}</span> maximum pool
+                </p>
               </div>
-              <p className="text-xs text-white-muted mt-1">
-                Allocated from{" "}
-                <span className="text-white font-bold">
-                  {koboToNaira(policy.annualCoverageLimitKobo)}
-                </span>{" "}
-                maximum pool
-              </p>
-            </div>
-
-            {/* Glowing Dual-Tone Progress bar */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-[10px] text-white-muted font-mono font-bold">
-                <span>Used: {koboToNaira(policy.usedCoverageKobo || 0)}</span>
-                <span>{percentageUsed.toFixed(1)}%</span>
-              </div>
-              <div className="w-full bg-black-elevated h-2.5 rounded-full overflow-hidden border border-white/5 p-0.5">
+              <div className="space-y-2">
+                <div className="flex justify-between gap-3 text-xs text-white-muted">
+                  <span>Used: {koboToNaira(policy.usedCoverageKobo || 0)}</span>
+                  <span className="font-mono tabular-nums">{percentageUsed.toFixed(1)}%</span>
+                </div>
                 <div
-                  className="bg-gradient-to-r from-green to-emerald-400 h-full rounded-full transition-all duration-700 shadow-[0_0_12px_rgba(16,185,129,0.5)]"
-                  style={{ width: `${Math.max(5, percentageUsed)}%` }}
-                />
-              </div>
-            </div>
-
-            {/* Auto Debit Status Pill */}
-            <div className="flex items-center justify-between bg-black-elevated/80 rounded-2xl p-4 border border-white/5 text-xs shadow-inner">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-bronze/15 border border-bronze/30 flex items-center justify-center text-bronze-light shrink-0">
-                  <Calendar className="w-4 h-4" />
-                </div>
-                <div>
-                  <p className="text-white font-bold">Weekly ₦500 Contribution</p>
-                  <p className="text-[11px] text-white-muted">Next cycle: Friday at 06:00 AM</p>
+                  className="h-2 overflow-hidden rounded-full bg-black-elevated"
+                  role="progressbar"
+                  aria-label="Annual coverage used"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={Math.round(percentageUsed)}
+                >
+                  <div className="h-full rounded-full bg-green transition-[width] duration-500" style={{ width: `${percentageUsed}%` }} />
                 </div>
               </div>
-              <Link
-                href="/wallet"
-                className="text-bronze-light hover:text-white font-bold text-xs flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-bronze/10 border border-bronze/20 hover:border-bronze/40 transition-all shrink-0"
-              >
-                <span>Manage</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </Link>
+              <div className="flex items-center justify-between gap-3 border-t border-black-border pt-4">
+                <div className="flex items-start gap-2.5">
+                  <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-green" />
+                  <div>
+                    <p className="text-sm font-semibold text-white">Weekly ₦500 contribution</p>
+                    <p className="mt-0.5 text-xs text-white-muted">Next cycle: Friday at 06:00 AM</p>
+                  </div>
+                </div>
+                <Link href="/wallet" className="shrink-0 text-xs font-bold text-green hover:underline">
+                  Manage <ArrowUpRight className="inline h-3.5 w-3.5" />
+                </Link>
+              </div>
             </div>
-          </div>
+          </section>
         </div>
 
-        {/* Right column: Quick Actions + Claims + Support */}
-        <div className="md:col-span-7 lg:col-span-7 space-y-6">
-          {/* 3. Four Quick-Action Tiles */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <Link
-              href="/checkin"
-              className="flex flex-col justify-between p-4 rounded-2xl bg-black-card/90 backdrop-blur-xl border border-green/30 hover:border-green min-h-[110px] transition-all duration-300 group shadow-md hover:-translate-y-0.5"
-            >
-              <div className="w-10 h-10 rounded-xl bg-green/15 text-green-light border border-green/30 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <Building2 className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-sm font-black text-white group-hover:text-green-light transition-colors">
-                  Point-of-Care
-                </p>
-                <p className="text-[11px] text-white-muted">Check-in at clinic/Rx</p>
-              </div>
-            </Link>
+        <div className="space-y-6">
+          <section aria-labelledby="care-actions-heading" className="overflow-hidden rounded-xl border border-black-border bg-black-card">
+            <div className="border-b border-black-border px-5 py-3">
+              <h2 id="care-actions-heading" className="text-sm font-bold text-white">Care and support</h2>
+            </div>
+            <nav aria-label="Care actions" className="divide-y divide-black-border">
+              <Link href="/checkin" className="group flex min-h-tap items-center justify-between gap-3 px-5 py-3 hover:bg-black-elevated">
+                <span>
+                  <span className="block text-sm font-semibold text-white">Point-of-care check-in</span>
+                  <span className="mt-0.5 block text-xs text-white-muted">Check in at a clinic or pharmacy</span>
+                </span>
+                <Building2 className="h-4 w-4 shrink-0 text-green group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+              <Link href="/providers" className="group flex min-h-tap items-center justify-between gap-3 px-5 py-3 hover:bg-black-elevated">
+                <span>
+                  <span className="block text-sm font-semibold text-white">Find accredited care</span>
+                  <span className="mt-0.5 block text-xs text-white-muted">Hospitals and pharmacies</span>
+                </span>
+                <Search className="h-4 w-4 shrink-0 text-green group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+              <a href="tel:+234800002273" className="group flex min-h-tap items-center justify-between gap-3 px-5 py-3 hover:bg-black-elevated">
+                <span>
+                  <span className="block text-sm font-semibold text-white">Tele-triage</span>
+                  <span className="mt-0.5 block text-xs text-white-muted">24/7 toll-free line</span>
+                </span>
+                <PhoneCall className="h-4 w-4 shrink-0 text-green group-hover:translate-x-0.5 transition-transform" />
+              </a>
+              <Link href="/family" className="group flex min-h-tap items-center justify-between gap-3 px-5 py-3 hover:bg-black-elevated">
+                <span>
+                  <span className="block text-sm font-semibold text-white">Family and sponsorship</span>
+                  <span className="mt-0.5 block text-xs text-white-muted">Manage dependents or share a funding link</span>
+                </span>
+                <Users className="h-4 w-4 shrink-0 text-green group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+            </nav>
+          </section>
 
-            <Link
-              href="/providers"
-              className="flex flex-col justify-between p-4 rounded-2xl bg-black-card/90 backdrop-blur-xl border border-white/10 hover:border-white/30 min-h-[110px] transition-all duration-300 group shadow-md hover:-translate-y-0.5"
-            >
-              <div className="w-10 h-10 rounded-xl bg-black-elevated text-bronze-light border border-white/5 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <Search className="w-5 h-5" />
-              </div>
+          <section aria-labelledby="visits-heading" className="overflow-hidden rounded-xl border border-black-border bg-black-card">
+            <div className="flex flex-col gap-1 border-b border-black-border px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-sm font-black text-white group-hover:text-bronze-light transition-colors">
-                  Care Near Me
-                </p>
-                <p className="text-[11px] text-white-muted">Hospitals & Pharmacies</p>
+                <h2 id="visits-heading" className="text-sm font-bold text-white">Recent healthcare visits</h2>
+                <p className="mt-0.5 text-xs text-white-muted">Automated 90% wallet payout with instant provider settlement</p>
               </div>
-            </Link>
-
-            <a
-              href="tel:+234800002273"
-              className="flex flex-col justify-between p-4 rounded-2xl bg-black-card/90 backdrop-blur-xl border border-white/10 hover:border-white/30 min-h-[110px] transition-all duration-300 group shadow-md hover:-translate-y-0.5"
-            >
-              <div className="w-10 h-10 rounded-xl bg-black-elevated text-green-light border border-white/5 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <PhoneCall className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-sm font-black text-white group-hover:text-green-light transition-colors">
-                  Tele-Triage
-                </p>
-                <p className="text-[11px] text-white-muted">24/7 Toll-Free Line</p>
-              </div>
-            </a>
-
-            <Link
-              href="/family"
-              className="flex flex-col justify-between p-4 rounded-2xl bg-black-card/90 backdrop-blur-xl border border-bronze/30 hover:border-bronze min-h-[110px] transition-all duration-300 group shadow-md hover:-translate-y-0.5"
-            >
-              <div className="w-10 h-10 rounded-xl bg-bronze/15 text-bronze-light border border-bronze/30 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <Users className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-sm font-black text-white group-hover:text-bronze-light transition-colors">
-                  Sponsor Family
-                </p>
-                <p className="text-[11px] text-white-muted">Diaspora & Parents</p>
-              </div>
-            </Link>
-          </div>
-
-          {/* 4. Recent Settled Visits Feed */}
-          <div className="bg-black-card/90 backdrop-blur-xl border border-white/10 rounded-3xl p-6 shadow-xl space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="text-sm font-black text-white uppercase tracking-wider">
-                  Recent Healthcare Visits
-                </h3>
-                <p className="text-xs text-white-muted mt-0.5">
-                  Automated 90% wallet payout with instant provider settlement
-                </p>
-              </div>
-              <span className="text-[11px] text-bronze-light font-mono font-bold px-2.5 py-1 rounded-full bg-bronze/10 border border-bronze/30">
-                10% Copay Rule
+              <span className="w-fit rounded-md border border-bronze/30 bg-bronze/10 px-2 py-1 font-mono text-[10px] font-semibold text-bronze">
+                10% copay rule
               </span>
             </div>
-
-            <div className="space-y-3">
+            <ol className="divide-y divide-black-border">
               {(data.recentClaims || [
                 {
                   id: "c1",
@@ -294,61 +242,41 @@ export default function DashboardPage() {
                   createdAt: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString(),
                 },
               ]).map((item: any) => (
-                <div
-                  key={item.id}
-                  className="flex items-center justify-between p-4 rounded-2xl bg-black-elevated/60 border border-white/5 hover:border-white/15 transition-all"
-                >
-                  <div className="flex items-start gap-3.5">
-                    <div className="w-9 h-9 rounded-xl bg-green/15 border border-green/30 flex items-center justify-center text-green-light shrink-0 mt-0.5">
-                      <CheckCircle2 className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold text-white leading-snug">{item.facilityName}</p>
-                      <p className="text-[11px] text-white-muted mt-0.5">{item.bundleName}</p>
-                      <span className="inline-block text-[10px] text-bronze-light font-bold mt-1 bg-bronze/10 px-2 py-0.5 rounded border border-bronze/20 font-mono">
-                        Patient Copay: {koboToNaira(item.patientCopayKobo)}
-                      </span>
-                    </div>
+                <li key={item.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 px-5 py-4">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-white">{item.facilityName}</p>
+                    <p className="mt-0.5 text-xs text-white-muted">{item.bundleName}</p>
+                    <p className="mt-2 text-[11px] text-white-subtle">
+                      {new Date(item.createdAt).toLocaleDateString()} - Patient copay {koboToNaira(item.patientCopayKobo)}
+                    </p>
                   </div>
                   <div className="text-right">
-                    <span className="text-sm font-mono font-black text-green-light block">
-                      -{koboToNaira(item.walletPayoutKobo)}
-                    </span>
-                    <span className="text-[10px] text-white-muted uppercase font-bold tracking-wider">
-                      Settled via NIP
-                    </span>
+                    <p className="font-mono text-sm font-bold tabular-nums text-white">−{koboToNaira(item.walletPayoutKobo)}</p>
+                    <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wide text-green">Settled via NIP</p>
                   </div>
-                </div>
+                </li>
               ))}
-            </div>
-          </div>
+            </ol>
+          </section>
 
-          {/* 5. Customer Support WhatsApp Card */}
-          <div className="bg-gradient-to-r from-[#0d1612] via-black-card to-[#0d1612] border border-green/30 rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
-            <div className="flex items-center gap-3.5">
-              <div className="w-11 h-11 rounded-2xl bg-[#25D366]/20 border border-[#25D366]/40 text-[#25D366] flex items-center justify-center shrink-0 shadow-lg shadow-[#25D366]/10">
-                <MessageCircle className="w-6 h-6" />
-              </div>
-              <div>
-                <p className="text-xs font-black text-white">Need Live HMO Assistance?</p>
-                <p className="text-[11px] text-white-muted mt-0.5">
-                  24/7 dedicated pilot desk for claims, approvals & pharmacy inquiries
-                </p>
-              </div>
+          <section className="flex flex-col gap-3 border-y border-black-border py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-sm font-semibold text-white">Need live HMO assistance?</h2>
+              <p className="mt-0.5 text-xs text-white-muted">24/7 dedicated pilot desk for claims, approvals, and pharmacy inquiries</p>
             </div>
-
             <a
               href={`https://wa.me/${supportNumber}?text=${encodeURIComponent(
                 "Hello MedWallet Support, I need assistance with my beta health wallet."
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-[#25D366] hover:bg-[#20ba59] text-black font-black text-xs px-5 py-3 rounded-xl min-h-tap inline-flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#25D366]/20 shrink-0"
+              className="inline-flex min-h-tap items-center justify-center gap-2 rounded-lg bg-green px-4 py-2.5 text-xs font-bold text-white hover:bg-green-dark"
             >
-              <span>Chat on WhatsApp</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <MessageCircle className="h-4 w-4" />
+              Chat on WhatsApp
+              <ArrowUpRight className="h-4 w-4" />
             </a>
-          </div>
+          </section>
         </div>
       </div>
     </div>

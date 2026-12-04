@@ -42,10 +42,6 @@ export default function SponsorPage() {
       <div className="absolute right-4 top-4 z-20">
         <ThemeToggle compact />
       </div>
-      {/* Ambient background glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-emerald-500/10 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute top-1/3 left-1/3 w-[350px] h-[250px] bg-amber-500/10 blur-[100px] rounded-full pointer-events-none" />
-
       <div className="max-w-md mx-auto w-full space-y-6 relative z-10">
         {/* Header Branding */}
         <div className="text-center space-y-3">
@@ -59,11 +55,11 @@ export default function SponsorPage() {
             />
           </div>
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold mb-1">
+            <h1 className="text-2xl font-bold text-white tracking-tight">Sponsor Healthcare Coverage</h1>
+            <div className="inline-flex items-center gap-1.5 mt-2 rounded-md bg-green/10 border border-green/20 px-2 py-1 text-xs font-semibold text-green">
               <Globe className="w-3.5 h-3.5" />
               <span>International Family Health Sponsorship</span>
             </div>
-            <h1 className="text-2xl font-black text-white tracking-tight">Sponsor Healthcare Coverage</h1>
             <p className="text-xs text-white/60 mt-1">
               Directly fund medical wallet for Enrollee{" "}
               <span className="font-mono font-bold text-amber-300">{enrolleeCode}</span>

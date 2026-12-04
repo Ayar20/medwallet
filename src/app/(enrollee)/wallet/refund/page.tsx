@@ -193,12 +193,12 @@ export default function RefundPage() {
           <ArrowLeft className="w-4 h-4" />
         </Link>
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-[10px] font-bold uppercase tracking-wider mb-0.5">
+          <h1 className="text-xl font-bold text-white tracking-tight">Voucher Refund Request</h1>
+          <p className="text-sm text-white-muted mt-1">Guaranteed unspent balance settlement within 3 business days</p>
+          <span className="inline-flex items-center gap-1.5 mt-2 rounded-md border border-bronze/30 bg-bronze/10 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-bronze">
             <ShieldCheck className="w-3 h-3" />
             Clause 5 Consumer Rights
-          </div>
-          <h1 className="text-xl font-black text-white tracking-tight">Voucher Refund Request</h1>
-          <p className="text-xs text-white/60">Guaranteed unspent balance settlement within 3 business days</p>
+          </span>
         </div>
       </div>
 

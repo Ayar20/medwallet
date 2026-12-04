@@ -134,30 +134,19 @@ function LoginForm() {
   };
 
   return (
-    <div className="relative min-h-screen bg-black-rich text-white flex flex-col justify-center items-center px-4 py-12 overflow-hidden selection:bg-green-500/30 selection:text-white">
+    <div className="relative min-h-screen bg-black-rich text-white flex flex-col justify-center items-center px-4 py-10 selection:bg-green-500/30 selection:text-white">
       <div className="absolute right-4 top-4 z-20">
         <ThemeToggle compact />
       </div>
-      {/* Ambient Lighting & Mesh Orbs */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-gradient-to-b from-green/20 via-emerald-600/10 to-transparent blur-[120px] pointer-events-none -z-10" />
-      <div className="absolute bottom-0 right-1/4 w-[400px] h-[350px] bg-bronze/10 blur-[130px] pointer-events-none -z-10" />
-
-      {/* Subtle Grid Lines Overlay */}
-      <div
-        className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none -z-10"
-      />
-
-      <div className="w-full max-w-[440px] space-y-6 relative z-10">
+      <div className="w-[calc(100vw-2rem)] max-w-[440px] space-y-6 relative z-10">
         {/* Brand Header */}
         <div className="text-center space-y-3">
-          <div className="relative inline-flex items-center justify-center group">
-            {/* Glowing Halo */}
-            <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-green to-bronze opacity-40 blur-md group-hover:opacity-75 transition duration-500" />
-            <div className="relative w-16 h-16 rounded-2xl bg-black-card border border-white/15 p-2 shadow-2xl flex items-center justify-center overflow-hidden">
+          <div className="inline-flex items-center justify-center">
+            <div className="w-14 h-14 rounded-lg bg-black-card border border-black-border p-2 flex items-center justify-center overflow-hidden">
               <img
                 src="/logo.png"
                 alt="MedWallet Logo"
-                className="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
+                className="w-full h-full object-contain"
               />
             </div>
           </div>
@@ -169,7 +158,7 @@ function LoginForm() {
                 Pilot v2.4
               </span>
             </div>
-            <p className="text-xs text-white-muted mt-1">
+            <p className="text-xs text-white-muted mt-1 mx-auto max-w-full text-balance">
               Offline-First Micro-Health Wallet & Instant Claim Settlement
             </p>
           </div>
@@ -191,14 +180,13 @@ function LoginForm() {
           </div>
         )}
 
-        {/* Glassmorphic Login Card */}
-        <div className="bg-[#111113]/90 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 sm:p-7 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_40px_rgba(5,150,105,0.1)] space-y-6">
+        <div className="bg-black-card border border-black-border rounded-xl p-5 sm:p-6 shadow-sm space-y-5">
           {/* Segmented Role Tabs */}
           <div className="space-y-1.5">
             <label className="text-[10px] font-bold text-white-muted uppercase tracking-wider block">
               Select Portal Access
             </label>
-            <div className="grid grid-cols-3 gap-1.5 p-1 bg-black-elevated/80 border border-white/5 rounded-2xl">
+            <div className="grid grid-cols-3 border border-black-border divide-x divide-black-border">
               {[
                 { id: "enrollee", label: "Enrollee", icon: User },
                 { id: "care_giver", label: "Care Giver", icon: Stethoscope },
@@ -211,10 +199,10 @@ function LoginForm() {
                     key={roleTab.id}
                     type="button"
                     onClick={() => setActiveRole(roleTab.id as RoleType)}
-                    className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition-all min-h-tap ${
+                    className={`flex items-center justify-center gap-1.5 py-2.5 px-2 text-xs font-bold transition-colors min-h-tap ${
                       isSelected
-                        ? "bg-green text-white shadow-lg shadow-green/30 border border-green-light/40"
-                        : "text-white-muted hover:text-white hover:bg-white/5"
+                        ? "bg-green text-white"
+                        : "text-white-muted hover:text-white hover:bg-black-elevated"
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -226,7 +214,7 @@ function LoginForm() {
           </div>
 
           {/* Role Context Helper Banner */}
-          <div className="px-3.5 py-2.5 rounded-xl bg-black-card/60 border border-white/5 flex items-center justify-between text-xs">
+          <div className="px-3.5 py-2.5 rounded-md bg-black-elevated border border-black-border flex items-center justify-between text-xs">
             <div className="flex items-center gap-2 min-w-0">
               <span className="w-2 h-2 rounded-full bg-green animate-pulse shrink-0" />
               <p className="text-[11px] text-white-muted truncate">
@@ -261,6 +249,7 @@ function LoginForm() {
 
                 <input
                   type={activeRole === "admin" ? "email" : "text"}
+                  autoComplete="username"
                   required
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
@@ -271,7 +260,7 @@ function LoginForm() {
                       ? "e.g. 1234 (Covenant Rx) or 3456"
                       : "admin@medwallet.ng"
                   }
-                  className="w-full bg-black-elevated/80 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-white-subtle outline-none focus:border-green-light focus:ring-2 focus:ring-green/30 min-h-tap font-mono transition-all"
+                  className="w-full bg-black-card border border-black-border rounded-md pl-10 pr-4 py-3 text-sm text-white placeholder-white-subtle outline-none focus:border-green-light focus:ring-2 focus:ring-green/20 min-h-tap font-mono transition-colors"
                 />
               </div>
             </div>
@@ -296,11 +285,12 @@ function LoginForm() {
 
                 <input
                   type={showPin ? "text" : "password"}
+                  autoComplete="current-password"
                   required
                   value={pin}
                   onChange={(e) => setPin(e.target.value)}
                   placeholder="••••"
-                  className="w-full bg-black-elevated/80 border border-white/10 rounded-xl pl-10 pr-11 py-3 text-sm text-white placeholder-white-subtle outline-none focus:border-green-light focus:ring-2 focus:ring-green/30 min-h-tap font-mono tracking-widest transition-all"
+                  className="w-full bg-black-card border border-black-border rounded-md pl-10 pr-11 py-3 text-sm text-white placeholder-white-subtle outline-none focus:border-green-light focus:ring-2 focus:ring-green/20 min-h-tap font-mono tracking-widest transition-colors"
                 />
 
                 <button
@@ -318,7 +308,7 @@ function LoginForm() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full relative group overflow-hidden py-3.5 px-4 rounded-xl bg-gradient-to-r from-green to-emerald-600 hover:from-green-light hover:to-green text-white font-black text-sm shadow-xl shadow-green/25 disabled:opacity-50 transition-all duration-300 min-h-tap flex items-center justify-center gap-2 mt-2"
+              className="w-full relative group overflow-hidden py-3.5 px-4 rounded-md bg-green hover:bg-green-dark text-white font-bold text-sm shadow-sm disabled:opacity-50 transition-colors min-h-tap flex items-center justify-center gap-2 mt-2"
             >
               {loading ? (
                 <div className="flex items-center gap-2">
@@ -340,7 +330,7 @@ function LoginForm() {
         </div>
 
         {/* 1-Click Evaluation Profiles */}
-        <div className="bg-[#111113]/70 backdrop-blur-xl border border-white/10 rounded-3xl p-5 space-y-3.5 shadow-xl">
+        <div className="bg-black-card border border-black-border rounded-xl p-5 space-y-3.5 shadow-sm">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-bronze-light" />
@@ -356,10 +346,10 @@ function LoginForm() {
             <button
               type="button"
               onClick={() => handleQuickDemo("enrollee", "+2348012345678", "1234")}
-              className="w-full flex items-center justify-between p-3 rounded-2xl bg-black-elevated/70 hover:bg-black-elevated border border-white/5 hover:border-green/50 text-left transition-all min-h-tap group"
+              className="w-full flex items-center justify-between gap-3 p-3 rounded-md bg-transparent hover:bg-black-elevated border-b border-black-border text-left transition-colors min-h-tap group"
             >
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-green/15 text-green-light border border-green/30 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <div className="w-8 h-8 rounded-md bg-green/10 text-green-light border border-green/20 flex items-center justify-center shrink-0">
                   <User className="w-4 h-4" />
                 </div>
                 <div>
@@ -369,7 +359,7 @@ function LoginForm() {
                   <p className="text-[10px] text-white-muted font-mono">Enrollee • DWSA-884-921</p>
                 </div>
               </div>
-              <span className="text-[10px] font-bold text-green-light px-2.5 py-1 rounded-lg bg-green/10 border border-green/30 flex items-center gap-1">
+              <span className="text-[10px] font-bold text-green-light px-2.5 py-1 rounded-md bg-green/10 border border-green/30 flex items-center gap-1">
                 <span>Enter</span>
                 <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
               </span>
@@ -379,10 +369,10 @@ function LoginForm() {
             <button
               type="button"
               onClick={() => handleQuickDemo("care_giver", "1234", "9921")}
-              className="w-full flex items-center justify-between p-3 rounded-2xl bg-black-elevated/70 hover:bg-black-elevated border border-white/5 hover:border-bronze/50 text-left transition-all min-h-tap group"
+              className="w-full flex items-center justify-between gap-3 p-3 rounded-md bg-transparent hover:bg-black-elevated border-b border-black-border text-left transition-colors min-h-tap group"
             >
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-bronze/15 text-bronze-light border border-bronze/30 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <div className="w-8 h-8 rounded-md bg-bronze/10 text-bronze-light border border-bronze/20 flex items-center justify-center shrink-0">
                   <Stethoscope className="w-4 h-4" />
                 </div>
                 <div>
@@ -392,7 +382,7 @@ function LoginForm() {
                   <p className="text-[10px] text-white-muted font-mono">Care Giver • Code: 1234</p>
                 </div>
               </div>
-              <span className="text-[10px] font-bold text-bronze-light px-2.5 py-1 rounded-lg bg-bronze/10 border border-bronze/30 flex items-center gap-1">
+              <span className="text-[10px] font-bold text-bronze-light px-2.5 py-1 rounded-md bg-bronze/10 border border-bronze/30 flex items-center gap-1">
                 <span>Enter</span>
                 <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
               </span>
@@ -402,10 +392,10 @@ function LoginForm() {
             <button
               type="button"
               onClick={() => handleQuickDemo("admin", "admin@medwallet.ng", "admin2026")}
-              className="w-full flex items-center justify-between p-3 rounded-2xl bg-black-elevated/70 hover:bg-black-elevated border border-white/5 hover:border-white/40 text-left transition-all min-h-tap group"
+              className="w-full flex items-center justify-between gap-3 p-3 rounded-md bg-transparent hover:bg-black-elevated border-b border-black-border text-left transition-colors min-h-tap group"
             >
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-white/10 text-white border border-white/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <div className="w-8 h-8 rounded-md bg-black-elevated text-white border border-black-border flex items-center justify-center shrink-0">
                   <ShieldAlert className="w-4 h-4" />
                 </div>
                 <div>

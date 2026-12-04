@@ -36,12 +36,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try { var theme = localStorage.getItem('medwallet-theme'); if (theme === 'light') { document.documentElement.dataset.theme = 'light'; document.documentElement.classList.remove('dark'); } } catch (_) {}",
+              "try { if (localStorage.getItem('medwallet-theme') === 'dark') { document.documentElement.dataset.theme = 'dark'; document.documentElement.classList.add('dark'); } } catch (_) {}",
           }}
         />
         <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -50,6 +50,13 @@ export default function RootLayout({
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
       </head>
       <body className="bg-black-rich text-white antialiased min-h-screen flex flex-col justify-between">
+        <div
+          hidden
+          dangerouslySetInnerHTML={{
+            __html:
+              "<!-- THESIS: The care record connects coverage, wallet activity, and encounters across roles; it refuses a wall of dashboard cards. OWN-WORLD: A light-first clinic treatment folio in cool record stock, ruled fields, green status ink, and clear system typography. STORY: Enrollees confirm cover and find care; providers process visits; operations reconcile the same record. FIRST VIEWPORT: Member coverage and wallet figures lead, followed by the next care action and recent encounter record. FORM: Clinic treatment-book folio, grounded direction 3, seed 15c77cf3; chronological record with indexed role sections. -->",
+          }}
+        />
         {children}
       </body>
     </html>

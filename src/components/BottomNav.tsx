@@ -16,7 +16,7 @@ export function BottomNav() {
   ];
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#0d0d10]/95 backdrop-blur-2xl border-t border-white/10 safe-area-pb shadow-[0_-10px_30px_rgba(0,0,0,0.8)]">
+    <nav aria-label="Enrollee sections" className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-black-card border-t border-black-border safe-area-pb">
       <div className="max-w-md mx-auto flex items-center justify-around h-16 px-2">
         {navItems.map((item) => {
           const isActive = pathname === item.href;
@@ -27,18 +27,18 @@ export function BottomNav() {
               href={item.href}
               className={`flex flex-col items-center justify-center flex-1 h-full min-h-tap gap-1 transition-all ${
                 isActive
-                  ? "text-green-light font-black scale-105"
+                  ? "text-green font-bold"
                   : "text-white-muted hover:text-white"
               }`}
             >
               <div
                 className={`p-1 rounded-xl transition-all ${
-                  isActive ? "bg-green/15 border border-green/30" : "bg-transparent"
+                  isActive ? "text-green" : "text-white-muted"
                 }`}
               >
                 <Icon
                   className={`w-4 h-4 ${
-                    isActive ? "text-green-light stroke-[2.5]" : "stroke-[1.8]"
+                    isActive ? "text-green stroke-[2.5]" : "stroke-[1.8]"
                   }`}
                 />
               </div>

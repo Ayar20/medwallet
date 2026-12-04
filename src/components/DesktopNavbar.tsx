@@ -33,11 +33,11 @@ export function DesktopNavbar() {
   };
 
   return (
-    <header className="hidden md:block sticky top-0 z-50 bg-[#0c0c0e]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+    <header className="hidden md:block sticky top-0 z-50 bg-black-card border-b border-black-border">
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Brand Logo & Tagline */}
         <Link href="/dashboard" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-2xl bg-black-card border border-green/40 overflow-hidden flex items-center justify-center group-hover:scale-105 transition-transform p-1 shadow-lg shadow-green/10">
+          <div className="w-10 h-10 rounded-xl bg-black-elevated border border-black-border overflow-hidden flex items-center justify-center p-1">
             <img src="/logo.png" alt="MedWallet Logo" className="w-full h-full object-contain" />
           </div>
           <div>
@@ -52,7 +52,7 @@ export function DesktopNavbar() {
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="flex items-center gap-1.5 bg-black-card/60 border border-white/5 p-1 rounded-2xl">
+        <nav aria-label="Enrollee sections" className="flex items-center gap-1 border-x border-black-border px-2">
           {navLinks.map((item) => {
             const isActive = pathname === item.href;
             const Icon = item.icon;
@@ -62,8 +62,8 @@ export function DesktopNavbar() {
                 href={item.href}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                   isActive
-                    ? "bg-green text-white shadow-md shadow-green/25 border border-green-light/40"
-                    : "text-white-muted hover:text-white hover:bg-white/5 border border-transparent"
+                    ? "bg-green/10 text-green-dark border-b-2 border-green"
+                      : "text-white-muted hover:text-white hover:bg-black-elevated border-b-2 border-transparent"
                 }`}
               >
                 <Icon className={`w-3.5 h-3.5 ${isActive ? "text-white stroke-[2.5]" : "stroke-[2]"}`} />
@@ -76,7 +76,7 @@ export function DesktopNavbar() {
         {/* Authenticated Enrollee User Profile & Sign Out */}
         <div className="flex items-center gap-3">
           <ThemeToggle compact />
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black-card border border-white/10">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-black-border bg-black-elevated">
             <div className="w-6 h-6 rounded-full bg-green/20 border border-green/40 text-green-light flex items-center justify-center text-[10px] font-black">
               AO
             </div>
@@ -89,7 +89,7 @@ export function DesktopNavbar() {
           <button
             onClick={handleSignOut}
             title="Sign Out"
-            className="flex items-center gap-1 px-3 py-2 rounded-xl bg-black-card hover:bg-red-950/40 border border-white/10 hover:border-red-500/40 text-white-muted hover:text-red-400 text-xs font-bold transition-colors"
+            className="flex items-center gap-1 px-3 py-2 rounded-lg bg-black-card hover:bg-red-950/40 border border-black-border hover:border-red-500/40 text-white-muted hover:text-red-400 text-xs font-bold transition-colors"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span className="text-[11px]">Sign Out</span>

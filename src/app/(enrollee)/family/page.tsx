@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { koboToNaira } from "@/lib/utils/money";
 import {
   Users,
@@ -8,7 +8,6 @@ import {
   Share2,
   Copy,
   Check,
-  Globe,
   Heart,
   ShieldCheck,
   MessageCircle,
@@ -39,11 +38,14 @@ export default function FamilySponsorshipPage() {
   const [newName, setNewName] = useState("");
   const [newRel, setNewRel] = useState("parent");
   const [newPhone, setNewPhone] = useState("");
+  const [origin, setOrigin] = useState("");
 
   const enrolleeCode = "DWSA-884-921";
-  const sponsorLink = typeof window !== "undefined"
-    ? `${window.location.origin}/sponsor/${enrolleeCode}`
-    : `https://medwallet-pink.vercel.app/sponsor/${enrolleeCode}`;
+  const sponsorLink = `${origin}/sponsor/${enrolleeCode}`;
+
+  useEffect(() => {
+    setOrigin(window.location.origin);
+  }, []);
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(sponsorLink);
@@ -77,34 +79,25 @@ export default function FamilySponsorshipPage() {
     <div className="space-y-6 pb-8 max-w-3xl mx-auto">
       {/* Header */}
       <div>
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] font-semibold mb-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-          Multi-Member Shield & Diaspora Funding
-        </div>
-        <h1 className="text-2xl font-black text-white tracking-tight">Family & Sponsorship</h1>
-        <p className="text-xs text-white/60 mt-0.5">
+        <h1 className="text-2xl font-bold text-white tracking-tight">Family & Sponsorship</h1>
+        <p className="text-sm text-white-muted mt-1">
           Manage covered family dependents or share your direct payment link for diaspora family sponsorship.
         </p>
+        <span className="inline-block mt-2 rounded-md border border-green/25 bg-green/10 px-2 py-1 text-[10px] font-semibold text-green">
+          Multi-Member Shield & Diaspora Funding
+        </span>
       </div>
 
-      {/* Luxury Diaspora Sponsorship Card */}
-      <div className="relative overflow-hidden rounded-3xl p-6 sm:p-7 border border-amber-500/30 shadow-2xl bg-gradient-to-br from-[#1c140c] via-[#120f0b] to-[#0a0806]">
-        <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-amber-500/20 blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 space-y-4">
+      <section className="overflow-hidden rounded-xl border border-black-border bg-black-card p-5 sm:p-6">
+        <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 flex items-center justify-center">
-                <Globe className="w-5 h-5" />
-              </div>
               <div>
-                <span className="text-[10px] font-bold text-amber-300 uppercase tracking-wider block">
-                  International Diaspora Link
-                </span>
                 <h2 className="text-base font-bold text-white">Direct Family Care Sponsorship</h2>
+                <p className="mt-1 text-xs text-white-muted">International diaspora link</p>
               </div>
             </div>
-            <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-mono font-bold">
+            <span className="rounded-md border border-bronze/30 bg-bronze/10 px-2 py-1 text-[10px] font-mono font-semibold text-bronze">
               USD / NGN Accepted
             </span>
           </div>
@@ -114,7 +107,7 @@ export default function FamilySponsorshipPage() {
           </p>
 
           {/* Shareable Link Box */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-black/60 rounded-2xl p-2.5 border border-white/10">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-black-elevated rounded-lg p-2.5 border border-black-border">
             <input
               type="text"
               readOnly
@@ -144,7 +137,7 @@ export default function FamilySponsorshipPage() {
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Dependents Directory */}
       <div className="bg-[#111114] border border-white/10 rounded-3xl p-6 space-y-4 shadow-xl">
