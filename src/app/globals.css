@@ -3,63 +3,70 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
-  --color-green: 5 150 105;
-  --color-green-dark: 4 120 87;
-  --color-green-light: 16 185 129;
-  --color-green-subtle: 6 78 59;
-  --color-green-muted: 6 95 70;
-  --color-bronze: 184 115 51;
-  --color-bronze-light: 212 149 106;
-  --color-bronze-dark: 139 94 26;
-  --color-bronze-subtle: 44 26 9;
-  --color-bronze-muted: 124 79 34;
+  color-scheme: light;
+  --color-green: 22 112 78;
+  --color-green-dark: 17 85 60;
+  --color-green-light: 22 112 78;
+  --color-green-subtle: 220 239 229;
+  --color-green-muted: 20 94 67;
+  --color-bronze: 151 92 31;
+  --color-bronze-light: 151 92 31;
+  --color-bronze-dark: 120 67 22;
+  --color-bronze-subtle: 250 237 218;
+  --color-bronze-muted: 124 76 29;
   --color-black: 0 0 0;
-  --color-black-rich: 10 10 10;
-  --color-black-card: 17 17 17;
-  --color-black-elevated: 28 28 28;
-  --color-black-border: 38 38 38;
-  --color-white: 255 255 255;
-  --color-white-off: 229 229 229;
-  --color-white-muted: 163 163 163;
-  --color-white-subtle: 115 115 115;
+  --color-black-rich: 244 248 245;
+  --color-black-card: 255 255 255;
+  --color-black-elevated: 235 242 237;
+  --color-black-border: 210 223 214;
+  --color-white: 23 48 38;
+  --color-white-off: 42 68 56;
+  --color-white-muted: 73 96 82;
+  --color-white-subtle: 94 113 101;
+  --surface: 255 255 255;
+  --surface-raised: 248 251 249;
+  --rule: 210 223 214;
+  --ink: 23 48 38;
   background: rgb(var(--color-black-rich));
-  color: rgb(var(--color-white));
+  color: rgb(var(--ink));
 }
 
-:root[data-theme="light"] {
-  color-scheme: light;
-  --color-green: 4 120 87;
-  --color-green-dark: 6 95 70;
-  --color-green-light: 4 120 87;
-  --color-green-subtle: 209 250 229;
-  --color-green-muted: 6 95 70;
-  --color-bronze: 139 94 26;
-  --color-bronze-light: 139 94 26;
-  --color-bronze-dark: 120 53 15;
-  --color-bronze-subtle: 255 247 237;
-  --color-bronze-muted: 124 79 34;
-  --color-black-rich: 247 249 247;
-  --color-black-card: 255 255 255;
-  --color-black-elevated: 241 245 242;
-  --color-black-border: 223 231 226;
-  --color-white: 23 35 29;
-  --color-white-off: 51 68 58;
-  --color-white-muted: 83 98 88;
-  --color-white-subtle: 104 118 109;
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-green: 47 173 121;
+  --color-green-dark: 22 128 86;
+  --color-green-light: 70 194 140;
+  --color-green-subtle: 24 65 47;
+  --color-green-muted: 32 133 91;
+  --color-bronze: 221 162 95;
+  --color-bronze-light: 231 180 119;
+  --color-bronze-dark: 168 105 48;
+  --color-bronze-subtle: 62 44 27;
+  --color-bronze-muted: 180 126 67;
+  --color-black-rich: 17 28 23;
+  --color-black-card: 25 39 32;
+  --color-black-elevated: 34 51 42;
+  --color-black-border: 54 74 62;
+  --color-white: 240 246 242;
+  --color-white-off: 217 230 221;
+  --color-white-muted: 177 195 183;
+  --color-white-subtle: 145 165 152;
+  --surface: 25 39 32;
+  --surface-raised: 34 51 42;
+  --rule: 54 74 62;
+  --ink: 240 246 242;
   background: rgb(var(--color-black-rich));
-  color: rgb(var(--color-white));
+  color: rgb(var(--ink));
 }
 
 body {
   background-color: rgb(var(--color-black-rich));
-  color: rgb(var(--color-white));
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: rgb(var(--ink));
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
 
-/* Preserve readable secondary text where dark-theme opacity utilities are used. */
 html[data-theme="light"] [class~="text-white/80"],
 html[data-theme="light"] [class~="text-white/90"] {
   color: rgb(var(--color-white)) !important;
@@ -78,10 +85,8 @@ html[data-theme="light"] [class~="text-white/50"] {
 }
 
 html[data-theme="light"] [class~="bg-green"][class~="text-white"],
-html[data-theme="light"] [class~="bg-green-dark"][class~="text-white"] {
-  color: #ffffff !important;
-}
-
+html[data-theme="light"] [class~="bg-green-dark"][class~="text-white"],
+html[data-theme="light"] [class~="bg-emerald-500"][class~="text-white"],
 html[data-theme="light"] [class~="bg-gradient-to-r"][class~="text-white"] {
   color: #ffffff !important;
 }
@@ -124,6 +129,14 @@ html[data-theme="light"] [class*="placeholder:text-white/"]::placeholder {
   opacity: 1;
 }
 
+html[data-theme="light"] [class*="bg-white/"] {
+  background-color: rgb(var(--color-black-elevated)) !important;
+}
+
+html[data-theme="light"] [class*="border-white/"] {
+  border-color: rgb(var(--color-black-border)) !important;
+}
+
 html[data-theme="light"] [class~="bg-[#111114]"],
 html[data-theme="light"] [class~="bg-[#111113]/90"],
 html[data-theme="light"] [class~="bg-[#111113]/70"],
@@ -147,6 +160,78 @@ html[data-theme="light"] [class~="bg-[#0d0d10]/95"] {
 
 html[data-theme="light"] [class~="hover:bg-[#16161b]"]:hover {
   background-color: rgb(var(--color-black-elevated)) !important;
+}
+
+html[data-theme="dark"] [class~="bg-[#111114]"],
+html[data-theme="dark"] [class~="bg-[#121216]"],
+html[data-theme="dark"] [class~="bg-[#111113]/90"],
+html[data-theme="dark"] [class~="bg-[#111113]/70"] {
+  background-color: rgb(var(--color-black-card)) !important;
+}
+
+html[data-theme="dark"] [class~="bg-white/[0.02]"],
+html[data-theme="dark"] [class~="bg-white/[0.03]"],
+html[data-theme="dark"] [class~="bg-white/[0.04]"],
+html[data-theme="dark"] [class~="bg-white/5"] {
+  background-color: rgb(var(--color-black-elevated)) !important;
+}
+
+html[data-theme="dark"] [class~="border-white/10"],
+html[data-theme="dark"] [class~="border-white/15"],
+html[data-theme="dark"] [class~="border-white/20"] {
+  border-color: rgb(var(--color-black-border)) !important;
+}
+
+html[data-theme="light"] [class~="bg-gradient-to-r"][class~="from-emerald-500"][class~="to-emerald-600"],
+html[data-theme="dark"] [class~="bg-gradient-to-r"][class~="from-emerald-500"][class~="to-emerald-600"] {
+  background-image: none !important;
+  background-color: rgb(var(--color-green)) !important;
+}
+
+html[data-theme="light"] [class~="bg-gradient-to-r"][class~="from-emerald-500"][class~="to-emerald-600"]:hover,
+html[data-theme="dark"] [class~="bg-gradient-to-r"][class~="from-emerald-500"][class~="to-emerald-600"]:hover {
+  background-color: rgb(var(--color-green-dark)) !important;
+}
+
+html[data-theme="light"] [class*="from-[#121c16]"],
+html[data-theme="light"] [class*="from-[#0d1410]"],
+html[data-theme="light"] [class*="from-[#1c140c]"],
+html[data-theme="light"] [class*="from-[#120f0b]"] {
+  background-image: none !important;
+  background-color: rgb(var(--color-black-card)) !important;
+}
+
+html[data-theme="light"] [class*="bg-emerald-950/"] {
+  background-color: rgb(var(--color-green-subtle)) !important;
+}
+
+html[data-theme="light"] [class*="bg-amber-950/"] {
+  background-color: rgb(var(--color-bronze-subtle)) !important;
+}
+
+input,
+select,
+textarea {
+  color: rgb(var(--ink));
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgb(var(--color-white-subtle));
+  opacity: 1;
+}
+
+/* Treatment folio surfaces use ruled borders and ink, not glass or glow. */
+.shadow-xl,
+.shadow-2xl,
+.shadow-lg {
+  box-shadow: 0 2px 7px rgb(23 48 38 / 0.08), 0 1px 2px rgb(23 48 38 / 0.05);
+}
+
+:root[data-theme="dark"] .shadow-xl,
+:root[data-theme="dark"] .shadow-2xl,
+:root[data-theme="dark"] .shadow-lg {
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.22), 0 1px 2px rgb(0 0 0 / 0.14);
 }
 
 /* Ensure minimum touch targets */

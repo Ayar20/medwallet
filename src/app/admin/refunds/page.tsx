@@ -81,18 +81,18 @@ export default function AdminRefundsPage() {
   return (
     <div className="space-y-6 max-w-5xl mx-auto pb-8">
       {/* Admin Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-white/10 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-black-border pb-5">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-[10px] font-bold text-amber-300 uppercase tracking-wider">
-              Statutory Consumer Protection
-            </span>
-            <span className="text-[11px] text-white/50 font-mono">PILOT_MODE=non_pooled_voucher</span>
-          </div>
-          <h1 className="text-2xl font-black text-white tracking-tight">Clause 5 Refund Reconciliation</h1>
-          <p className="text-xs text-white/60 mt-0.5">
+          <h1 className="text-2xl font-bold text-white tracking-tight">Clause 5 Refund Reconciliation</h1>
+          <p className="text-sm text-white-muted mt-1">
             Admin disbursement switch for unspent individual health voucher refunds (guaranteed 72h SLA).
           </p>
+          <div className="flex flex-wrap items-center gap-2 mt-2">
+            <span className="px-2 py-1 rounded-md bg-bronze/10 border border-bronze/25 text-[10px] font-semibold text-bronze uppercase tracking-wide">
+              Statutory Consumer Protection
+            </span>
+            <span className="text-[11px] text-white-muted font-mono">PILOT_MODE=non_pooled_voucher</span>
+          </div>
         </div>
 
         <div className="flex items-center gap-2">
@@ -126,30 +126,23 @@ export default function AdminRefundsPage() {
         </div>
       )}
 
-      {/* Summary KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="bg-[#111114] border border-white/10 rounded-2xl p-5 shadow-lg">
-          <span className="text-[10px] text-white/50 uppercase font-bold tracking-wider">
-            Pending Queue (SLA: 72h)
-          </span>
-          <p className="text-3xl font-mono font-black text-amber-400 mt-1">{queuedRefunds.length}</p>
-          <p className="text-[11px] text-white/40 mt-1">Awaiting 1-click NIP disbursement</p>
+      <dl className="grid grid-cols-1 sm:grid-cols-3 border-y border-black-border bg-black-card divide-y divide-black-border sm:divide-y-0 sm:divide-x">
+        <div className="p-4">
+          <dt className="text-[10px] font-semibold text-white-muted uppercase tracking-wide">Pending Queue (SLA: 72h)</dt>
+          <dd className="mt-1 text-xl font-bold tabular-nums text-bronze-light">{queuedRefunds.length}</dd>
+          <p className="text-[10px] text-white-muted">Awaiting 1-click NIP disbursement</p>
         </div>
-        <div className="bg-[#111114] border border-white/10 rounded-2xl p-5 shadow-lg">
-          <span className="text-[10px] text-white/50 uppercase font-bold tracking-wider">
-            Disbursed via NIP
-          </span>
-          <p className="text-3xl font-mono font-black text-emerald-400 mt-1">{completedRefunds.length}</p>
-          <p className="text-[11px] text-white/40 mt-1">100% atomic ledger reconciled</p>
+        <div className="p-4">
+          <dt className="text-[10px] font-semibold text-white-muted uppercase tracking-wide">Disbursed via NIP</dt>
+          <dd className="mt-1 text-xl font-bold tabular-nums text-green-light">{completedRefunds.length}</dd>
+          <p className="text-[10px] text-white-muted">100% atomic ledger reconciled</p>
         </div>
-        <div className="bg-[#111114] border border-white/10 rounded-2xl p-5 shadow-lg">
-          <span className="text-[10px] text-white/50 uppercase font-bold tracking-wider">
-            Settlement Escrow
-          </span>
-          <p className="text-base font-bold text-white mt-2">Segregated Beta Escrow</p>
-          <p className="text-[11px] text-emerald-400 mt-0.5">Providus Bank MFB Custody</p>
+        <div className="p-4">
+          <dt className="text-[10px] font-semibold text-white-muted uppercase tracking-wide">Settlement Escrow</dt>
+          <dd className="mt-1 text-sm font-bold text-white">Segregated Beta Escrow</dd>
+          <p className="text-[10px] text-green-light">Providus Bank MFB Custody</p>
         </div>
-      </div>
+      </dl>
 
       {/* Section 1: Queued Requests */}
       <div className="bg-[#111114] border border-white/10 rounded-3xl p-6 shadow-2xl space-y-4">

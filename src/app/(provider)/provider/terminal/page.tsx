@@ -146,21 +146,18 @@ export default function ProviderTerminalPage() {
   return (
     <div className="space-y-6 max-w-4xl mx-auto pb-8">
       {/* Provider Terminal Bar */}
-      <div className="bg-[#111114] border border-white/10 rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+      <div className="bg-black-card border border-black-border rounded-xl p-5 flex flex-wrap items-center justify-between gap-4 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-lg bg-green/10 border border-green/20 text-green flex items-center justify-center">
             <Building2 className="w-5 h-5" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">
-                Active POS Care Terminal
-              </span>
-              <span className="px-1.5 py-0.2 rounded bg-white/5 border border-white/10 text-[10px] font-mono text-white/60">
-                TERMINAL: CP-WUSE2-01
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-base font-bold text-white">Covenant Pharmacy & Wellness (Abuja)</h1>
+              <span className="px-1.5 py-0.5 rounded bg-black-elevated border border-black-border text-[10px] font-mono text-white-muted">
+                CP-WUSE2-01
               </span>
             </div>
-            <h1 className="text-sm font-bold text-white">Covenant Pharmacy & Wellness (Abuja)</h1>
           </div>
         </div>
 
@@ -174,7 +171,7 @@ export default function ProviderTerminalPage() {
             <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
             <span>Support Desk</span>
           </a>
-          <span className="px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-bold flex items-center gap-2 shadow-sm">
+          <span className="px-3 py-1.5 rounded-md bg-green/10 text-green border border-green/25 text-xs font-semibold flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             NIP Instant Payout Switch Ready
           </span>
@@ -256,7 +253,7 @@ export default function ProviderTerminalPage() {
               </div>
 
               <div className="sm:text-right">
-                <span className="inline-block px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-extrabold uppercase">
+                <span className="inline-block px-3 py-1 rounded-md bg-green/10 border border-green/30 text-green text-xs font-bold uppercase">
                   {patient.status}
                 </span>
                 <p className="text-xs text-white/60 mt-1 font-mono">

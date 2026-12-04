@@ -14,9 +14,9 @@ export function MobileHeader() {
   };
 
   return (
-    <div className="md:hidden flex items-center justify-between px-4 py-3 bg-[#0c0c0e]/95 backdrop-blur-xl border-b border-white/10 sticky top-0 z-40">
+    <div className="md:hidden flex items-center justify-between px-4 py-3 bg-black-card border-b border-black-border sticky top-0 z-40">
       <Link href="/dashboard" className="flex items-center gap-2.5">
-        <div className="w-8 h-8 rounded-xl bg-black-card border border-green/40 overflow-hidden flex items-center justify-center p-1 shadow-sm">
+        <div className="w-8 h-8 rounded-lg bg-black-elevated border border-black-border overflow-hidden flex items-center justify-center p-1">
           <img src="/logo.png" alt="MedWallet Logo" className="w-full h-full object-contain" />
         </div>
         <div>
@@ -35,7 +35,7 @@ export function MobileHeader() {
         <button
           onClick={handleSignOut}
           title="Sign Out"
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black-card hover:bg-red-950/40 border border-white/10 hover:border-red-500/40 text-white-muted hover:text-red-400 text-xs font-bold transition-colors"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black-card hover:bg-red-950/40 border border-black-border hover:border-red-500/40 text-white-muted hover:text-red-400 text-xs font-bold transition-colors"
         >
           <LogOut className="w-3.5 h-3.5" />
           <span className="text-[10px]">Sign Out</span>

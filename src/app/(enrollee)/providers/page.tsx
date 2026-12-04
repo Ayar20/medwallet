@@ -77,15 +77,11 @@ export default function ProvidersDirectoryPage() {
     <div className="space-y-6 pb-8">
       {/* Header */}
       <div>
-        <div className="flex items-center justify-between">
+        <div className="flex items-start justify-between gap-3 border-b border-black-border pb-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] font-semibold mb-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-              Real-time Provider Registry
-            </div>
-            <h1 className="text-2xl font-black text-white tracking-tight">Accredited Care Directory</h1>
-            <p className="text-xs text-white/60 mt-0.5">
-              Cached locally in IndexedDB for instant offline point-of-care lookups anywhere in Nigeria.
+            <h1 className="text-2xl font-bold text-white tracking-tight">Accredited Care Directory</h1>
+            <p className="mt-1 text-sm text-white-muted">
+              Real-time provider registry, cached locally in IndexedDB for instant offline point-of-care lookups anywhere in Nigeria.
             </p>
           </div>
 

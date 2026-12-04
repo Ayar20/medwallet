@@ -93,7 +93,7 @@ export default function OnboardingPage() {
     <div className="max-w-md md:max-w-2xl mx-auto py-8 px-4 space-y-6">
       {/* Brand Header */}
       <div className="flex items-center gap-3.5">
-        <div className="w-11 h-11 rounded-2xl bg-[#111114] border border-white/10 flex items-center justify-center p-2 shadow-xl">
+        <div className="w-11 h-11 rounded-lg bg-black-card border border-black-border flex items-center justify-center p-2 shadow-sm">
           <Image
             src="/logo.png"
             alt="MedWallet Logo"
@@ -104,7 +104,7 @@ export default function OnboardingPage() {
         </div>
         <div>
           <h1 className="text-xl font-black text-white tracking-tight">MedWallet Enrollment</h1>
-          <p className="text-xs text-amber-300 font-medium">Instant Micro-Health Wallet Registration (Nigeria)</p>
+          <p className="text-sm text-white-muted mt-1">Instant Micro-Health Wallet Registration (Nigeria)</p>
         </div>
       </div>
 
@@ -118,7 +118,7 @@ export default function OnboardingPage() {
       {/* Step 1 & 2: Identification & Plan Selection */}
       {step !== 3 && (
         <form onSubmit={handleCompleteOnboarding} className="space-y-5">
-          <div className="bg-[#111114] border border-white/10 rounded-3xl p-6 sm:p-7 space-y-4 shadow-2xl">
+          <div className="bg-black-card border border-black-border rounded-xl p-5 sm:p-6 space-y-4 shadow-sm">
             <h2 className="text-xs font-bold text-white uppercase tracking-wider">
               Enrollee Identity & NIMC NIN Verification
             </h2>

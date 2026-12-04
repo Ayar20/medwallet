@@ -43,7 +43,12 @@ module.exports = {
       minHeight: { tap: "48px" },
       minWidth:  { tap: "48px" },
       fontFamily: {
-        sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+        sans: ["system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+      },
+      borderRadius: {
+        xl: "0.625rem",
+        "2xl": "0.75rem",
+        "3xl": "0.875rem",
       },
       animation: {
         "pulse-slow": "pulse 3s cubic-bezier(0.4,0,0.6,1) infinite",

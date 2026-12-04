@@ -198,32 +198,28 @@ export default function AdminProvidersPage() {
         </button>
       </div>
 
-      {/* Metrics Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <div className="bg-black-card border border-black-border p-4 rounded-xl">
-          <span className="text-xs font-bold text-white-muted uppercase">Total Accredited</span>
-          <p className="text-2xl font-black text-white mt-1">{providers.length}</p>
-          <span className="text-[10px] text-green-light font-mono">100% NIP Settlement Active</span>
+      <dl className="grid grid-cols-2 sm:grid-cols-4 border-y border-black-border bg-black-card divide-x divide-y divide-black-border sm:divide-y-0">
+        <div className="p-3 sm:p-4">
+          <dt className="text-[10px] font-semibold text-white-muted uppercase tracking-wide">Total Accredited</dt>
+          <dd className="mt-1 text-xl font-bold tabular-nums text-white">{providers.length}</dd>
+          <p className="text-[10px] text-green-light">100% NIP Settlement Active</p>
         </div>
-
-        <div className="bg-black-card border border-black-border p-4 rounded-xl">
-          <span className="text-xs font-bold text-white-muted uppercase">Pharmacies (OTC & ACT)</span>
-          <p className="text-2xl font-black text-bronze-light mt-1">{pharmacyCount}</p>
-          <span className="text-[10px] text-white-muted font-mono">Wuse II, Garki, Utako, Ikeja</span>
+        <div className="p-3 sm:p-4">
+          <dt className="text-[10px] font-semibold text-white-muted uppercase tracking-wide">Pharmacies (OTC & ACT)</dt>
+          <dd className="mt-1 text-xl font-bold tabular-nums text-bronze-light">{pharmacyCount}</dd>
+          <p className="text-[10px] text-white-muted">Wuse II, Garki, Utako, Ikeja</p>
         </div>
-
-        <div className="bg-black-card border border-black-border p-4 rounded-xl">
-          <span className="text-xs font-bold text-white-muted uppercase">Clinics & In-Patient</span>
-          <p className="text-2xl font-black text-green-light mt-1">{clinicCount}</p>
-          <span className="text-[10px] text-white-muted font-mono">Primary Care & Maternity</span>
+        <div className="p-3 sm:p-4">
+          <dt className="text-[10px] font-semibold text-white-muted uppercase tracking-wide">Clinics & In-Patient</dt>
+          <dd className="mt-1 text-xl font-bold tabular-nums text-green-light">{clinicCount}</dd>
+          <p className="text-[10px] text-white-muted">Primary Care & Maternity</p>
         </div>
-
-        <div className="bg-black-card border border-black-border p-4 rounded-xl">
-          <span className="text-xs font-bold text-white-muted uppercase">NIP Payout Rail</span>
-          <p className="text-2xl font-black text-white mt-1">&lt; 0.6s</p>
-          <span className="text-[10px] text-green-light font-mono">Sub-3-second CBN guarantee</span>
+        <div className="p-3 sm:p-4">
+          <dt className="text-[10px] font-semibold text-white-muted uppercase tracking-wide">NIP Payout Rail</dt>
+          <dd className="mt-1 text-xl font-bold tabular-nums text-white">&lt; 0.6s</dd>
+          <p className="text-[10px] text-green-light">Sub-3-second CBN guarantee</p>
         </div>
-      </div>
+      </dl>
 
       {/* Search & Filter Bar */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-black-card border border-black-border p-3.5 rounded-xl">

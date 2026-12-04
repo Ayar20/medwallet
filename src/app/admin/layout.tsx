@@ -38,10 +38,10 @@ export default function AdminLayout({
   return (
     <div className="min-h-screen bg-black-rich text-white flex flex-col justify-between">
       {/* Top Admin Header */}
-      <header className="border-b border-black-border bg-black-card sticky top-0 z-40">
+      <header className="sticky top-0 z-40 border-b border-black-border bg-black-card">
         <div className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-black-elevated border border-white/20 flex items-center justify-center p-0.5 overflow-hidden">
+            <div className="w-9 h-9 rounded-lg bg-black-elevated border border-black-border flex items-center justify-center p-0.5 overflow-hidden">
               <img src="/logo.png" alt="MedWallet Logo" className="w-full h-full object-contain" />
             </div>
             <div>
@@ -78,7 +78,7 @@ export default function AdminLayout({
         </div>
 
         {/* Sub-navigation Tabs */}
-        <div className="max-w-6xl mx-auto px-6 flex items-center gap-2 border-t border-black-border/60">
+        <nav aria-label="Operations sections" className="max-w-6xl mx-auto px-6 flex items-center gap-2 border-t border-black-border">
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -87,8 +87,8 @@ export default function AdminLayout({
                 href={item.href}
                 className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold border-b-2 transition-all ${
                   item.active
-                    ? "border-green text-green-light bg-green/5"
-                    : "border-transparent text-white-muted hover:text-white hover:border-white/30"
+                    ? "border-green text-green bg-green/5"
+                    : "border-transparent text-white-muted hover:text-white hover:border-black-border"
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -96,7 +96,7 @@ export default function AdminLayout({
               </Link>
             );
           })}
-        </div>
+        </nav>
       </header>
 
       <main className="max-w-6xl mx-auto w-full px-6 py-6 flex-1">{children}</main>

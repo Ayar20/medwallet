@@ -17,7 +17,7 @@ function applyTheme(theme: Theme) {
 }
 
 export function ThemeToggle({ compact = false }: { compact?: boolean }) {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
     const syncTheme = () => {
@@ -40,8 +40,8 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
     };
   }, []);
 
-  const nextTheme = theme === "dark" ? "light" : "dark";
-  const Icon = theme === "dark" ? Sun : Moon;
+  const nextTheme = theme === "light" ? "dark" : "light";
+  const Icon = theme === "light" ? Moon : Sun;
 
   return (
     <button
@@ -54,10 +54,10 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
       aria-label={`Switch to ${nextTheme} mode`}
       aria-pressed={theme === "light"}
       title={`Switch to ${nextTheme} mode`}
-      className="inline-flex min-h-tap items-center justify-center gap-2 rounded-xl border border-black-border bg-black-elevated px-3 text-xs font-semibold text-white-muted transition-colors hover:bg-green/10 hover:text-white"
+      className="inline-flex min-h-tap items-center justify-center gap-2 rounded-lg border border-black-border bg-black-elevated px-3 text-xs font-semibold text-white-muted transition-colors hover:bg-green/10 hover:text-white"
     >
       <Icon aria-hidden="true" className="h-4 w-4" />
-      {!compact && <span>{theme === "dark" ? "Light mode" : "Dark mode"}</span>}
+      {!compact && <span>{theme === "light" ? "Dark mode" : "Light mode"}</span>}
     </button>
   );
 }

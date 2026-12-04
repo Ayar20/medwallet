@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T23:48:00.000Z",
+  "title": "Design System: MedWallet",
+  "extensions": {
+    "shadows": [
+      {
+        "name": "surface-low",
+        "value": "0 2px 7px rgb(23 48 38 / 0.08), 0 1px 2px rgb(23 48 38 / 0.05)",
+        "purpose": "Subtle structural separation in light mode."
+      },
+      {
+        "name": "surface-low-dark",
+        "value": "0 2px 8px rgb(0 0 0 / 0.22), 0 1px 2px rgb(0 0 0 / 0.14)",
+        "purpose": "Subtle structural separation in dark mode."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast action for the main task on a screen.",
+      "html": "<button class=\"ds-button-primary\">Continue</button>",
+      "css": ".ds-button-primary { background: rgb(var(--color-green)); color: #fff; border: 1px solid transparent; border-radius: 10px; padding: 12px 24px; min-height: 48px; font: 700 14px/1.4 system-ui, sans-serif; transition: background-color 140ms ease-out; } .ds-button-primary:hover { background: rgb(var(--color-green-dark)); } .ds-button-primary:focus-visible { outline: 2px solid rgb(var(--color-green-light)); outline-offset: 2px; } .ds-button-primary:disabled { opacity: .5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "description": "Supporting action on a neutral raised surface.",
+      "html": "<button class=\"ds-button-secondary\">Cancel</button>",
+      "css": ".ds-button-secondary { background: rgb(var(--color-black-elevated)); color: rgb(var(--color-white)); border: 1px solid rgb(var(--color-black-border)); border-radius: 8px; padding: 10px 16px; min-height: 48px; font: 600 13px/1.4 system-ui, sans-serif; transition: background-color 140ms ease-out; } .ds-button-secondary:hover { background: rgb(var(--color-black-card)); } .ds-button-secondary:focus-visible { outline: 2px solid rgb(var(--color-green-light)); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A labeled field for identifiers and task input.",
+      "html": "<label class=\"ds-field\"><span>Enrollee ID</span><input placeholder=\"DWSA-884-921\" /></label>",
+      "css": ".ds-field { display: grid; gap: 6px; color: rgb(var(--color-white-muted)); font: 600 11px/1.4 system-ui, sans-serif; } .ds-field input { background: rgb(var(--color-black-card)); color: rgb(var(--color-white)); border: 1px solid rgb(var(--color-black-border)); border-radius: 6px; padding: 12px 16px; min-height: 48px; font: 400 14px/1.5 system-ui, sans-serif; } .ds-field input::placeholder { color: rgb(var(--color-white-subtle)); opacity: 1; } .ds-field input:focus-visible { outline: 2px solid rgb(var(--color-green-light)); outline-offset: 2px; border-color: rgb(var(--color-green)); }"
+    },
+    {
+      "name": "Record Surface",
+      "kind": "card",
+      "refersTo": "record-surface",
+      "description": "Ruled content container for a focused record or task.",
+      "html": "<section class=\"ds-record\"><h2>Coverage</h2><p>Available annual coverage</p></section>",
+      "css": ".ds-record { background: rgb(var(--color-black-card)); color: rgb(var(--color-white)); border: 1px solid rgb(var(--color-black-border)); border-radius: 10px; padding: 20px; box-shadow: 0 2px 7px rgb(23 48 38 / .08), 0 1px 2px rgb(23 48 38 / .05); } .ds-record h2 { margin: 0; padding-bottom: 12px; border-bottom: 1px solid rgb(var(--color-black-border)); font: 700 14px/1.4 system-ui, sans-serif; } .ds-record p { margin: 12px 0 0; color: rgb(var(--color-white-muted)); font: 400 13px/1.5 system-ui, sans-serif; }"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "description": "Compact text status for a coverage or workflow state.",
+      "html": "<span class=\"ds-chip\">Active</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; border: 1px solid rgb(var(--color-green) / .25); border-radius: 6px; padding: 4px 8px; background: rgb(var(--color-green) / .1); color: rgb(var(--color-green-light)); font: 700 10px/1.4 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .04em; }"
+    },
+    {
+      "name": "Section Navigation",
+      "kind": "nav",
+      "description": "Clear text-first navigation with a ruled active state.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link ds-nav-link-active\" href=\"#record\">My Card</a><a class=\"ds-nav-link\" href=\"#care\">Point-of-Care</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: stretch; gap: 4px; border-bottom: 1px solid rgb(var(--color-black-border)); } .ds-nav-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0 12px; color: rgb(var(--color-white-muted)); text-decoration: none; font: 600 12px/1.4 system-ui, sans-serif; } .ds-nav-link:hover { color: rgb(var(--color-white)); background: rgb(var(--color-black-elevated)); } .ds-nav-link-active { color: rgb(var(--color-green)); border-bottom: 2px solid rgb(var(--color-green)); } .ds-nav-link:focus-visible { outline: 2px solid rgb(var(--color-green-light)); outline-offset: -2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Clinic Treatment Folio",
+    "overview": "MedWallet presents coverage, member identity, funding, and care activity as one legible record. The interface borrows the useful qualities of a clinic folio: clear fields, ordered information, visible status, and ruled divisions. It is an operating tool first; decoration never competes with the next care or settlement action.\n\nThe same semantic color tokens serve both themes. Light mode uses a cool, pale record surface for everyday visibility; dark mode remaps those tokens to deep green-black surfaces while retaining readable text and status contrast. The system preserves the MedWallet name and logo.",
+    "keyCharacteristics": [
+      "Record-like hierarchy, explicit labels, and clear status",
+      "Semantic green for care and confirmation; bronze for secondary emphasis",
+      "Cool, light-first surfaces with a complete dark counterpart",
+      "Compact system typography and ruled separation"
+    ],
+    "rules": [
+      {
+        "name": "The Status-Meaning Rule",
+        "body": "Green and bronze communicate state or function; do not use them as arbitrary decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Data-Needs-Mono Rule",
+        "body": "Reserve monospace for codes, amounts, dates, and other values whose fixed-width alignment aids scanning.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rule-Before-Shadow Rule",
+        "body": "Prefer a visible divider or tonal surface change; add a shadow only when the surface needs extra separation.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use the shared semantic tokens so light and dark modes retain the same meaning.",
+      "Do use rules, labels, and alignment to make coverage and settlement data easy to scan.",
+      "Do keep color contrast and a visible keyboard focus state on every interactive control.",
+      "Do retain the MedWallet logo and established product terminology."
+    ],
+    "donts": [
+      "Don't use glow, glass, or gradient effects as substitutes for hierarchy.",
+      "Don't build a page from repeated equal-weight icon-and-copy cards when a ruled list or record is clearer.",
+      "Don't use monospace as a decorative voice or put unlabelled color in place of status text."
+    ]
+  }
+}

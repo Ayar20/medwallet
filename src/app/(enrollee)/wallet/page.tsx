@@ -40,14 +40,14 @@ export default function WalletPage() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] font-semibold mb-1">
+          <h1 className="text-2xl font-bold text-white tracking-tight">Funding & Mandate Controls</h1>
+          <p className="text-sm text-white-muted mt-1">
+            Dedicated automated collection accounts & zero-fee instant bank top-ups.
+          </p>
+          <div className="inline-flex items-center gap-1.5 mt-2 rounded-md border border-green/25 bg-green/10 px-2 py-1 text-[10px] font-semibold text-green">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             NIP Instant Inward Settlement
           </div>
-          <h1 className="text-2xl font-black text-white tracking-tight">Funding & Mandate Controls</h1>
-          <p className="text-xs text-white/60 mt-0.5">
-            Dedicated automated collection accounts & zero-fee instant bank top-ups.
-          </p>
         </div>
 
         <Link
@@ -59,16 +59,11 @@ export default function WalletPage() {
         </Link>
       </div>
 
-      {/* Luxury Metallic Virtual Debit / Top-Up Card */}
-      <div className="relative overflow-hidden rounded-3xl p-6 sm:p-7 border border-white/10 shadow-2xl bg-gradient-to-br from-[#121c16] via-[#0d1410] to-[#070908]">
-        {/* Specular Ambient Glow */}
-        <div className="absolute -top-24 -right-24 w-60 h-60 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-60 h-60 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
-
+      <div className="relative overflow-hidden rounded-xl border border-black-border bg-black-card p-5 shadow-sm sm:p-6">
         {/* Card Header */}
         <div className="relative z-10 flex items-center justify-between mb-8">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center p-1.5 shadow-inner">
+            <div className="w-10 h-10 rounded-lg bg-black-elevated border border-black-border flex items-center justify-center p-1.5">
               <Image
                 src="/logo.png"
                 alt="MedWallet"
@@ -78,7 +73,7 @@ export default function WalletPage() {
               />
             </div>
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-green">
                 Dedicated Collection NUBAN
               </p>
               <h2 className="text-sm font-bold text-white tracking-tight">{bankName}</h2>
@@ -86,8 +81,8 @@ export default function WalletPage() {
           </div>
 
           <div className="flex items-center gap-2">
-            <Wifi className="w-5 h-5 text-white/40 rotate-90" />
-            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-white/80 uppercase">
+            <Wifi className="w-5 h-5 text-white-subtle rotate-90" />
+            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-black-elevated border border-black-border text-white-off uppercase">
               Instant NIP
             </span>
           </div>

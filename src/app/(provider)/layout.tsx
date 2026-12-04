@@ -19,10 +19,10 @@ export default function ProviderLayout({
   return (
     <div className="min-h-screen bg-black-rich text-white flex flex-col justify-between">
       {/* Top Bar */}
-      <header className="border-b border-white/10 bg-[#0c0c0e]/95 backdrop-blur-xl px-4 py-3.5 sticky top-0 z-40 shadow-lg">
+      <header className="sticky top-0 z-40 border-b border-black-border bg-black-card px-4 py-3.5">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-black-card border border-bronze/40 flex items-center justify-center p-1 shadow-md shadow-bronze/10 overflow-hidden">
+            <div className="w-10 h-10 rounded-lg bg-black-elevated border border-black-border flex items-center justify-center p-1 overflow-hidden">
               <img src="/logo.png" alt="MedWallet Logo" className="w-full h-full object-contain" />
             </div>
             <div>
@@ -40,7 +40,7 @@ export default function ProviderLayout({
 
           <div className="flex items-center gap-3">
             <ThemeToggle compact />
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black-card border border-white/10">
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-black-elevated border border-black-border">
               <Building className="w-3.5 h-3.5 text-bronze-light" />
               <div className="text-left">
                 <p className="text-xs font-bold text-white leading-tight">Accredited Provider</p>
@@ -50,7 +50,7 @@ export default function ProviderLayout({
 
             <button
               onClick={handleSignOut}
-              className="inline-flex items-center gap-1.5 text-xs text-white-muted hover:text-red-400 px-3 py-2 rounded-xl border border-white/10 bg-black-card hover:bg-red-950/40 hover:border-red-500/40 min-h-tap transition-colors font-bold"
+              className="inline-flex items-center gap-1.5 text-xs text-white-muted hover:text-red-400 px-3 py-2 rounded-lg border border-black-border bg-black-card hover:bg-red-950/40 hover:border-red-500/40 min-h-tap transition-colors font-semibold"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign Out</span>
